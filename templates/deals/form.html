@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% set editing = deal is not none %}
+{% block title %}{{ 'Edit deal' if editing else 'New deal' }} · Flask CRM{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>{{ 'Edit deal' if editing else 'New deal' }}</h1>
+    <p class="sub">A deal belongs to one company and sits in one stage.</p>
+  </div>
+</div>
+
+<form class="form card" method="post" novalidate>
+  <label class="{{ 'bad' if errors.title }}">
+    <span>Title</span>
+    <input name="title" value="{{ form.title }}" autofocus placeholder="Website rebuild">
+    {% if errors.title %}<em>{{ errors.title }}</em>{% endif %}
+  </label>
+
+  <div class="row">
+    <label class="{{ 'bad' if errors.company_id }}">
+      <span>Company</span>
+      <select name="company_id">
+        <option value="">Choose a company</option>
+        {% for company in companies %}
+        <option value="{{ company['id'] }}" {{ 'selected' if form.company_id|string == company['id']|string }}>{{ company["name"] }}</option>
+        {% endfor %}
+      </select>
+      {% if errors.company_id %}<em>{{ errors.company_id }}</em>{% endif %}
+    </label>
+    <label class="{{ 'bad' if errors.stage }}">
+      <span>Stage</span>
+      <select name="stage">
+        {% for stage in ['lead', 'qualified', 'proposal', 'won', 'lost'] %}
+        <option value="{{ stage }}" {{ 'selected' if form.stage == stage }}>{{ stage | capitalize }}</option>
+        {% endfor %}
+      </select>
+      {% if errors.stage %}<em>{{ errors.stage }}</em>{% endif %}
+    </label>
+  </div>
+
+  <div class="row">
+    <label class="{{ 'bad' if errors.value }}">
+      <span>Value</span>
+      <input name="value" value="{{ form.value }}" inputmode="decimal" placeholder="25000">
+      {% if errors.value %}<em>{{ errors.value }}</em>{% endif %}
+    </label>
+    <label class="{{ 'bad' if errors.close_date }}">
+      <span>Close date</span>
+      <input name="close_date" type="date" value="{{ form.close_date }}">
+      {% if errors.close_date %}<em>{{ errors.close_date }}</em>{% endif %}
+    </label>
+  </div>
+
+  <p class="hint">Moving a deal to Won stamps the date it was won. That is what the dashboard counts for "won this month".</p>
+
+  <div class="form-actions">
+    <button class="btn" type="submit">{{ 'Save deal' if editing else 'Add deal' }}</button>
+    <a class="btn ghost" href="{{ url_for('main.pipeline') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

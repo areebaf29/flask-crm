@@ -1,0 +1,7 @@
+"""Run the app with `python app.py`."""
+from crm import create_app
+
+app = create_app()
+
+if __name__ == "__main__":
+    app.run(debug=True)

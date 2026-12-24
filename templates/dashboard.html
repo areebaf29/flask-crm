@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Flask CRM{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="sub">Where the pipeline stands right now.</p>
+  </div>
+  <div class="head-actions">
+    <a class="btn ghost" href="{{ url_for('main.contact_new') }}">Add contact</a>
+    <a class="btn" href="{{ url_for('main.deal_new') }}">Add deal</a>
+  </div>
+</div>
+
+<section class="stats">
+  <article class="stat">
+    <p class="label">Open deals</p>
+    <p class="value">{{ open_deals["deals"] }}</p>
+    <p class="note">{{ open_deals["total"] | money }} still in play</p>
+  </article>
+  <article class="stat">
+    <p class="label">Won this month</p>
+    <p class="value">{{ won["deals"] }}</p>
+    <p class="note">{{ won["total"] | money }} closed</p>
+  </article>
+  <article class="stat">
+    <p class="label">Contacts</p>
+    <p class="value">{{ counts["contacts"] }}</p>
+    <p class="note">across {{ counts["companies"] }} companies</p>
+  </article>
+</section>
+
+<section class="split">
+  <article class="card">
+    <h2>Value by stage</h2>
+    <table class="bars">
+      {% for stage in stages %}
+      <tr>
+        <th>{{ stage.name | capitalize }}</th>
+        <td class="bar-cell">
+          <span class="bar stage-{{ stage.name }}" style="width: {{ (stage.total / biggest * 100) | round(1) }}%"></span>
+        </td>
+        <td class="num">{{ stage.total | money }}</td>
+        <td class="num muted">{{ stage.deals }} deal{{ '' if stage.deals == 1 else 's' }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </article>
+
+  <article class="card">
+    <h2>Recent activity</h2>
+    {% if recent %}
+    <ul class="feed">
+      {% for item in recent %}
+      <li>
+        <span class="feed-text">{{ item["summary"] }}</span>
+        <span class="feed-time">{{ item["ts"] }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <a class="link" href="{{ url_for('main.activities') }}">See the whole log</a>
+    {% else %}
+    <p class="empty">Nothing has happened yet. Add a contact or a deal and it shows up here.</p>
+    {% endif %}
+  </article>
+</section>
+{% endblock %}

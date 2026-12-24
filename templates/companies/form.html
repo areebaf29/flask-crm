@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}New company · Flask CRM{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>New company</h1>
+    <p class="sub">Only the name is required.</p>
+  </div>
+</div>
+
+<form class="form card" method="post" novalidate>
+  <label class="{{ 'bad' if errors.name }}">
+    <span>Name</span>
+    <input name="name" value="{{ form.name }}" autofocus placeholder="Brightline Analytics">
+    {% if errors.name %}<em>{{ errors.name }}</em>{% endif %}
+  </label>
+
+  <div class="row">
+    <label class="{{ 'bad' if errors.industry }}">
+      <span>Industry</span>
+      <input name="industry" value="{{ form.industry }}" placeholder="Analytics">
+      {% if errors.industry %}<em>{{ errors.industry }}</em>{% endif %}
+    </label>
+    <label class="{{ 'bad' if errors.website }}">
+      <span>Website</span>
+      <input name="website" value="{{ form.website }}" placeholder="brightline.example">
+      {% if errors.website %}<em>{{ errors.website }}</em>{% endif %}
+    </label>
+  </div>
+
+  <div class="form-actions">
+    <button class="btn" type="submit">Add company</button>
+    <a class="btn ghost" href="{{ url_for('main.companies') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

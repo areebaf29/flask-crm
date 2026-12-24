@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Pipeline · Flask CRM{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Pipeline</h1>
+    <p class="sub">Every deal, grouped by stage. Totals count deals in that stage only.</p>
+  </div>
+  <div class="head-actions">
+    <a class="btn" href="{{ url_for('main.deal_new') }}">Add deal</a>
+  </div>
+</div>
+
+<section class="board">
+  {% for column in columns %}
+  <div class="column">
+    <header class="column-head">
+      <span class="pill stage-{{ column.stage }}">{{ column.stage | capitalize }}</span>
+      <span class="column-total">{{ column.total | money }}</span>
+    </header>
+    <p class="column-count">{{ column.count }} deal{{ '' if column.count == 1 else 's' }}</p>
+    {% for deal in column.deals %}
+    <a class="deal" href="{{ url_for('main.deal_edit', deal_id=deal['id']) }}">
+      <span class="deal-title">{{ deal["title"] }}</span>
+      <span class="deal-company">{{ deal["company_name"] }}</span>
+      <span class="deal-meta">
+        <span class="deal-value">{{ deal["value"] | money }}</span>
+        <span class="deal-date">{{ deal["close_date"] | date or 'no close date' }}</span>
+      </span>
+    </a>
+    {% else %}
+    <p class="empty small">Nothing here yet.</p>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

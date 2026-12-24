@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Flask CRM{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('main.dashboard') }}">flask<span>crm</span></a>
+    <nav class="nav">
+      {% set here = request.endpoint or '' %}
+      <a href="{{ url_for('main.dashboard') }}" class="{{ 'on' if here == 'main.dashboard' }}">Dashboard</a>
+      <a href="{{ url_for('main.contacts') }}" class="{{ 'on' if here.startswith('main.contact') }}">Contacts</a>
+      <a href="{{ url_for('main.companies') }}" class="{{ 'on' if here.startswith('main.compan') }}">Companies</a>
+      <a href="{{ url_for('main.pipeline') }}" class="{{ 'on' if here in ('main.pipeline', 'main.deal_new', 'main.deal_edit') }}">Pipeline</a>
+      <a href="{{ url_for('main.activities') }}" class="{{ 'on' if here == 'main.activities' }}">Activity</a>
+    </nav>
+    <div class="actions">
+      <a class="btn ghost" href="{{ url_for('main.deal_new') }}">New deal</a>
+      <a class="btn" href="{{ url_for('main.contact_new') }}">New contact</a>
+    </div>
+  </header>
+
+  <main class="page">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flashes">
+          {% for category, message in messages %}
+            <p class="flash {{ category }}">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    Flask CRM. One SQLite file, no accounts, no outside services.
+  </footer>
+</body>
+</html>

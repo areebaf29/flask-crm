@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% set editing = contact is not none %}
+{% block title %}{{ 'Edit contact' if editing else 'New contact' }} · Flask CRM{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>{{ 'Edit contact' if editing else 'New contact' }}</h1>
+    <p class="sub">Name is required. Everything else can be filled in later.</p>
+  </div>
+</div>
+
+<form class="form card" method="post" novalidate>
+  <div class="row">
+    <label class="{{ 'bad' if errors.first_name }}">
+      <span>First name</span>
+      <input name="first_name" value="{{ form.first_name }}" autofocus>
+      {% if errors.first_name %}<em>{{ errors.first_name }}</em>{% endif %}
+    </label>
+    <label class="{{ 'bad' if errors.last_name }}">
+      <span>Last name</span>
+      <input name="last_name" value="{{ form.last_name }}">
+      {% if errors.last_name %}<em>{{ errors.last_name }}</em>{% endif %}
+    </label>
+  </div>
+
+  <div class="row">
+    <label class="{{ 'bad' if errors.email }}">
+      <span>Email</span>
+      <input name="email" type="email" value="{{ form.email }}" placeholder="name@company.com">
+      {% if errors.email %}<em>{{ errors.email }}</em>{% endif %}
+    </label>
+    <label class="{{ 'bad' if errors.phone }}">
+      <span>Phone</span>
+      <input name="phone" value="{{ form.phone }}" placeholder="+91 98765 43210">
+      {% if errors.phone %}<em>{{ errors.phone }}</em>{% endif %}
+    </label>
+  </div>
+
+  <label class="{{ 'bad' if errors.company_id }}">
+    <span>Company</span>
+    <select name="company_id">
+      <option value="">No company</option>
+      {% for company in companies %}
+      <option value="{{ company['id'] }}" {{ 'selected' if form.company_id|string == company['id']|string }}>{{ company["name"] }}</option>
+      {% endfor %}
+    </select>
+    {% if errors.company_id %}<em>{{ errors.company_id }}</em>{% endif %}
+  </label>
+
+  <label class="{{ 'bad' if errors.notes }}">
+    <span>Notes</span>
+    <textarea name="notes" rows="5" placeholder="Where you met, what they care about, next step">{{ form.notes }}</textarea>
+    {% if errors.notes %}<em>{{ errors.notes }}</em>{% endif %}
+  </label>
+
+  <div class="form-actions">
+    <button class="btn" type="submit">{{ 'Save contact' if editing else 'Add contact' }}</button>
+    <a class="btn ghost" href="{{ url_for('main.contacts') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

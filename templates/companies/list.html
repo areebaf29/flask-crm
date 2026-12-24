@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Companies · Flask CRM{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Companies</h1>
+    <p class="sub">{{ companies | length }} compan{{ 'y' if companies | length == 1 else 'ies' }}.</p>
+  </div>
+  <div class="head-actions">
+    <a class="btn" href="{{ url_for('main.company_new') }}">New company</a>
+  </div>
+</div>
+
+{% if companies %}
+<table class="table">
+  <thead>
+    <tr><th>Company</th><th>Industry</th><th>Website</th><th class="num">Contacts</th><th class="num">Deals</th></tr>
+  </thead>
+  <tbody>
+    {% for company in companies %}
+    <tr>
+      <td>{{ company["name"] }}</td>
+      <td class="muted">{{ company["industry"] or '—' }}</td>
+      <td class="muted">{{ company["website"] or '—' }}</td>
+      <td class="num">{{ company["contact_count"] }}</td>
+      <td class="num">{{ company["deal_count"] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No companies yet. Add one, then you can attach contacts and deals to it.</p>
+{% endif %}
+{% endblock %}

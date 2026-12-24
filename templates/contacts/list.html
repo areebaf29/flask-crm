@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Contacts · Flask CRM{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Contacts</h1>
+    <p class="sub">{{ contacts | length }} contact{{ '' if contacts | length == 1 else 's' }}{% if q %} matching "{{ q }}"{% endif %}.</p>
+  </div>
+  <div class="head-actions">
+    <form class="search" method="get" action="{{ url_for('main.contacts') }}">
+      <input type="search" name="q" value="{{ q }}" placeholder="Search contacts">
+      <button class="btn ghost" type="submit">Search</button>
+      {% if q %}<a class="btn ghost" href="{{ url_for('main.contacts') }}">Clear</a>{% endif %}
+    </form>
+    <a class="btn" href="{{ url_for('main.contact_new') }}">New contact</a>
+  </div>
+</div>
+
+{% if contacts %}
+<table class="table">
+  <thead>
+    <tr><th>Name</th><th>Company</th><th>Email</th><th>Phone</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for contact in contacts %}
+    <tr>
+      <td><a href="{{ url_for('main.contact_detail', contact_id=contact['id']) }}">{{ contact["first_name"] }} {{ contact["last_name"] }}</a></td>
+      <td>{{ contact["company_name"] or '—' }}</td>
+      <td class="muted">{{ contact["email"] or '—' }}</td>
+      <td class="muted nowrap">{{ contact["phone"] or '—' }}</td>
+      <td class="right"><a class="link" href="{{ url_for('main.contact_edit', contact_id=contact['id']) }}">Edit</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">
+  {% if q %}No contact matches "{{ q }}". Try a shorter search.{% else %}No contacts yet. Add the first one.{% endif %}
+</p>
+{% endif %}
+{% endblock %}

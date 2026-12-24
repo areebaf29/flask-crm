@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ contact["first_name"] }} {{ contact["last_name"] }} · Flask CRM{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>{{ contact["first_name"] }} {{ contact["last_name"] }}</h1>
+    <p class="sub">
+      {% if contact["company_name"] %}{{ contact["company_name"] }} · {% endif %}
+      added {{ contact["created_at"][:10] | date }}
+    </p>
+  </div>
+  <div class="head-actions">
+    <a class="btn ghost" href="{{ url_for('main.contact_edit', contact_id=contact['id']) }}">Edit</a>
+    <a class="btn" href="{{ url_for('main.deal_new', company_id=contact['company_id'] or '') }}">New deal</a>
+  </div>
+</div>
+
+<section class="split">
+  <article class="card">
+    <h2>Details</h2>
+    <dl class="facts">
+      <dt>Email</dt><dd>{{ contact["email"] or '—' }}</dd>
+      <dt>Phone</dt><dd>{{ contact["phone"] or '—' }}</dd>
+      <dt>Company</dt><dd>{{ contact["company_name"] or 'No company' }}</dd>
+      <dt>Notes</dt><dd>{{ contact["notes"] or '—' }}</dd>
+    </dl>
+  </article>
+
+  <article class="card">
+    <h2>Deals at this company</h2>
+    {% if deals %}
+    <ul class="plain">
+      {% for deal in deals %}
+      <li>
+        <a href="{{ url_for('main.deal_edit', deal_id=deal['id']) }}">{{ deal["title"] }}</a>
+        <span class="pill stage-{{ deal['stage'] }}">{{ deal["stage"] }}</span>
+        <span class="num">{{ deal["value"] | money }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty small">No deals yet.</p>
+    {% endif %}
+  </article>
+</section>
+
+<article class="card">
+  <h2>History for this contact</h2>
+  {% if history %}
+  <ul class="feed">
+    {% for item in history %}
+    <li><span class="feed-text">{{ item["summary"] }}</span><span class="feed-time">{{ item["ts"] }}</span></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty small">Nothing logged for this contact yet.</p>
+  {% endif %}
+</article>
+{% endblock %}

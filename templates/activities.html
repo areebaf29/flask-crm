@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Activity · Flask CRM{% endblock %}
+{% block content %}
+<div class="head">
+  <div>
+    <h1>Activity log</h1>
+    <p class="sub">Every create and edit this app makes, newest first. The last 100 are shown.</p>
+  </div>
+</div>
+
+{% if activities %}
+<table class="table">
+  <thead>
+    <tr><th>When</th><th>Type</th><th>What changed</th></tr>
+  </thead>
+  <tbody>
+    {% for item in activities %}
+    <tr>
+      <td class="nowrap muted">{{ item["ts"] }}</td>
+      <td><span class="tag">{{ item["entity_type"] }}</span></td>
+      <td>{{ item["summary"] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">The log is empty. It fills up as you add and edit records.</p>
+{% endif %}
+{% endblock %}
