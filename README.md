@@ -4,7 +4,7 @@
 
 A small CRM you run on your own machine. It keeps contacts, companies and deals in one SQLite file and shows where a sales pipeline actually stands. No accounts, no API keys, no services to sign up for.
 
-![Dashboard](docs/screenshots/dashboard.png)
+![Dashboard](docs/screenshots/dashboard-overview.png)
 
 ## What it does
 
@@ -15,7 +15,7 @@ A small CRM you run on your own machine. It keeps contacts, companies and deals 
 - **Activity log.** Every create and edit is written down with a timestamp, so you can see what changed and when.
 - **Dashboard.** Open deals, value by stage, deals won this month, plus the latest activity.
 
-![Pipeline](docs/screenshots/pipeline.png)
+![Pipeline](docs/screenshots/pipeline-board.png)
 
 ## Who it is for
 
