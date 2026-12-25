@@ -114,10 +114,13 @@ def contacts():
     )
     params = ()
     if q:
-        like = "%{}%".format(q)
+        # A search for "50%" or "a_b" is a literal search, so the LIKE wildcards in
+        # the typed text are escaped rather than matching everything.
+        like = "%{}%".format(q.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_"))
         sql += (
-            " WHERE c.first_name LIKE ? OR c.last_name LIKE ? OR c.email LIKE ?"
-            " OR c.phone LIKE ? OR co.name LIKE ? OR c.notes LIKE ?"
+            " WHERE c.first_name LIKE ? ESCAPE '\\' OR c.last_name LIKE ? ESCAPE '\\'"
+            " OR c.email LIKE ? ESCAPE '\\' OR c.phone LIKE ? ESCAPE '\\'"
+            " OR co.name LIKE ? ESCAPE '\\' OR c.notes LIKE ? ESCAPE '\\'"
         )
         params = (like, like, like, like, like, like)
     sql += " ORDER BY c.first_name COLLATE NOCASE, c.last_name COLLATE NOCASE"
