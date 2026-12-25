@@ -3,6 +3,7 @@
 Each validator returns ``(cleaned_data, errors)`` and writes nothing. The
 routes decide what to do with the result.
 """
+import math
 import re
 from datetime import datetime
 
@@ -162,7 +163,9 @@ def validate_deal(form, db):
         errors["value"] = "Deal value is required."
     else:
         amount = _number(data["value"])
-        if amount is None:
+        if amount is None or math.isnan(amount):
+            # "nan" parses as a float, but sqlite stores it as NULL, so the INSERT
+            # would fail on the NOT NULL column instead of showing a form error.
             errors["value"] = "Enter the value as a number, like 25000."
         elif amount < 0:
             errors["value"] = "Deal value cannot be negative."
