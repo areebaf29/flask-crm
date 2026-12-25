@@ -158,3 +158,29 @@ def test_contact_detail_shows_company_deals(client, add_company, add_deal, db):
 
 def test_missing_contact_detail_returns_404(client):
     assert client.get("/contacts/1234").status_code == 404
+
+
+def test_search_treats_like_wildcards_as_literal_text(client, add_company):
+    # "%" and "_" are LIKE wildcards; a search for them used to match everything.
+    company = add_company()
+    for first, notes in (("Alice", "50% off"), ("Bob", "plain")):
+        client.post(
+            "/contacts/new",
+            data={
+                "first_name": first,
+                "last_name": "Tester",
+                "email": "",
+                "phone": "",
+                "company_id": str(company),
+                "notes": notes,
+            },
+        )
+
+    wildcard = client.get("/contacts?q=%25").get_data(as_text=True)
+    assert "Alice" in wildcard and "Bob" not in wildcard
+
+    underscore = client.get("/contacts?q=_").get_data(as_text=True)
+    assert "Alice" not in underscore and "Bob" not in underscore
+
+    literal = client.get("/contacts?q=50%25").get_data(as_text=True)
+    assert "Alice" in literal and "Bob" not in literal
