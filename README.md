@@ -89,6 +89,10 @@ python seed.py                   # optional: a few demo rows so the pages are no
 python app.py                    # http://127.0.0.1:5000
 ```
 
+Debug mode is off by default. To turn it on while developing, set `CRM_DEBUG=1`
+before running `app.py`; the Werkzeug debugger it enables can run code, so leave
+it off when the port is reachable from another machine.
+
 To start with an empty database instead, skip `seed.py` and run:
 
 ```bash
@@ -104,7 +108,8 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-46 tests run against a throwaway SQLite file created per test. They cover each route, the validation rules (required fields, email format, duplicate emails, phone format, unknown companies, stage names, deal values, close dates), the pipeline totals, the activity log and the 404 page. GitHub Actions runs the same suite on every push.
+49 tests run against a throwaway SQLite file created per test. They cover each route, the validation rules (required fields, email format, duplicate emails, phone format, unknown companies, stage names, deal values, close dates), the pipeline totals, the activity log, the 404 page, the literal handling of
+LIKE wildcards in the contact search, and non-finite deal values being refused. GitHub Actions runs the same suite on every push.
 
 ## Limitations
 
