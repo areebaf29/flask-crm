@@ -108,7 +108,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-49 tests run against a throwaway SQLite file created per test. They cover each route, the validation rules (required fields, email format, duplicate emails, phone format, unknown companies, stage names, deal values, close dates), the pipeline totals, the activity log, the 404 page, the literal handling of
+53 tests run against a throwaway SQLite file created per test. They cover each route, the validation rules (required fields, email format, duplicate emails, phone format, unknown companies, stage names, deal values, close dates), the pipeline totals, the activity log, the 404 page, the literal handling of
 LIKE wildcards in the contact search, and non-finite deal values being refused. GitHub Actions runs the same suite on every push.
 
 ## Limitations
