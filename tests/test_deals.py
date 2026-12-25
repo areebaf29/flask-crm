@@ -130,3 +130,27 @@ def test_pipeline_groups_deals_and_totals_each_stage(client, add_company, add_de
 def test_pipeline_is_empty_without_deals(client):
     body = client.get("/pipeline").get_data(as_text=True)
     assert "0 deals" in body
+
+
+def test_deal_rejects_nan_as_a_value(client, add_company, db):
+    # "nan" parses as a float, but sqlite turns it into NULL, so this used to end
+    # in a NOT NULL IntegrityError and a 500 instead of a form error.
+    company = add_company()
+    response = client.post(
+        "/deals/new", data=deal_form(company_id=str(company), value="nan")
+    )
+    body = response.get_data(as_text=True)
+
+    assert response.status_code == 200
+    assert "Enter the value as a number, like 25000." in body
+    assert db.execute("SELECT count(*) AS c FROM deals").fetchone()["c"] == 0
+
+
+def test_deal_rejects_infinity_as_too_large(client, add_company, db):
+    company = add_company()
+    for value in ("inf", "1e309"):
+        response = client.post(
+            "/deals/new", data=deal_form(company_id=str(company), value=value)
+        )
+        assert "That value is too large for this app." in response.get_data(as_text=True)
+    assert db.execute("SELECT count(*) AS c FROM deals").fetchone()["c"] == 0
